@@ -8,10 +8,11 @@ using WarehouseApp.Storage;
 
 namespace WarehouseApp
 {
-    class Program
+        class Program
     {
         private static ProductService _productService = new ProductService();
         private static OperationService _operationService = new OperationService();
+        private static ReportService _reportService = new ReportService(_productService, _operationService);
         
         private static readonly string DataDir = Path.Combine(Directory.GetCurrentDirectory(), "Data");
         private static readonly string ProductsFile = Path.Combine(DataDir, "products.json");
@@ -278,30 +279,26 @@ namespace WarehouseApp
 
         static void ReportsMenu()
         {
-            Console.Clear();
-            Console.WriteLine("=== ОТЧЁТЫ И КОНТРОЛЬ ОСТАТКОВ ===");
-            Console.WriteLine("1. Товары с низким остатком");
-            Console.WriteLine("2. Общая стоимость склада");
-            Console.WriteLine("0. Назад");
-            Console.Write("\nВыберите действие: ");
-
-            switch (Console.ReadLine())
+            while (true)
             {
-                case "1":
-                    Console.Clear();
-                    var low = _productService.GetLowStockProducts();
-                    if (!low.Any()) Console.WriteLine("Нет товаров с низким остатком.");
-                    else foreach (var p in low) Console.WriteLine($"{p.Name} (остаток: {p.Quantity}, мин: {p.MinStock})");
-                    Console.ReadKey();
-                    break;
-                case "2":
-                    Console.Clear();
-                    decimal totalValue = _productService.Products.Sum(p => p.Quantity * p.Price);
-                    Console.WriteLine($"Общая стоимость склада: {totalValue:C}");
-                    Console.ReadKey();
-                    break;
-                case "0": return;
-                default: Console.WriteLine("Неверный выбор."); Console.ReadKey(); break;
+                Console.Clear();
+                Console.WriteLine("=== ОТЧЁТЫ И КОНТРОЛЬ ОСТАТКОВ ===");
+                Console.WriteLine("1. Товары с низким остатком");
+                Console.WriteLine("2. Общая стоимость склада");
+                Console.WriteLine("3. Полный отчёт о состоянии склада");
+                Console.WriteLine("4. История операций");
+                Console.WriteLine("0. Назад");
+                Console.Write("\nВыберите действие: ");
+
+                switch (Console.ReadLine())
+                {
+                    case "1": _reportService.ShowLowStockReport(); Console.ReadKey(); break;
+                    case "2": _reportService.ShowTotalWarehouseValue(); Console.ReadKey(); break;
+                    case "3": _reportService.ShowFullWarehouseReport(); Console.ReadKey(); break;
+                    case "4": _reportService.ShowOperationHistory(); Console.ReadKey(); break;
+                    case "0": return;
+                    default: Console.WriteLine("Неверный выбор."); Console.ReadKey(); break;
+                }
             }
         }
 
