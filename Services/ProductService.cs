@@ -69,7 +69,20 @@ namespace WarehouseApp.Services
             product.Quantity += delta;
             product.LastUpdated = DateTime.Now;
         }
+        
+                public void LoadProducts(List<Product> products)
+        {
+            _products.Clear();
+            _products.AddRange(products);
+            _nextId = _products.Any() ? _products.Max(p => p.Id) + 1 : 1;
+        }
 
+        public void SetProducts(List<Product> products)
+        {
+            _products.Clear();
+            _products.AddRange(products);
+            _nextId = _products.Any() ? _products.Max(p => p.Id) + 1 : 1;
+        }
 
 
     }

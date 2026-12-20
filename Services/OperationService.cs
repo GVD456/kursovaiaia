@@ -42,7 +42,19 @@ namespace WarehouseApp.Services
             return q.OrderByDescending(o => o.Date).ToList();
         }
 
+        public void SetOperations(List<WarehouseOperation> operations)
+        {
+            _operations.Clear();
+            _operations.AddRange(operations);
+            _nextId = _operations.Any() ? _operations.Max(o => o.Id) + 1 : 1;
+        }
 
+        public void LoadOperations(List<WarehouseOperation> operations)
+        {
+            _operations.Clear();
+            _operations.AddRange(operations);
+            _nextId = _operations.Any() ? _operations.Max(o => o.Id) + 1 : 1;
+        }
 
         
     }

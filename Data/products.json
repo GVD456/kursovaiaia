@@ -1,0 +1,22 @@
+[
+  {
+    "Id": 1,
+    "Name": "\u043F\u0435\u0440\u0447\u0430\u0442\u043A\u0438",
+    "Article": "1",
+    "Unit": "12",
+    "Quantity": 20,
+    "Price": 100,
+    "MinStock": 5,
+    "LastUpdated": "2026-12-20T19:17:58.8450633+03:00"
+  },
+  {
+    "Id": 2,
+    "Name": "\u0441\u0442\u0443\u043B",
+    "Article": "2",
+    "Unit": "1",
+    "Quantity": 996,
+    "Price": 1500,
+    "MinStock": 5,
+    "LastUpdated": "2026-12-20T19:18:43.1813511+03:00"
+  }
+]

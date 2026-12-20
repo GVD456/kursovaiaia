@@ -55,15 +55,26 @@ namespace WarehouseApp
 
         static void LoadData()
         {
-            // Заглушка для загрузки 
-            Console.WriteLine("Загрузка данных...");
+            var products = JsonStorage.Load<List<Product>>(ProductsFile);
+            if (products != null)
+                _productService.LoadProducts(products);
+
+            var operations = JsonStorage.Load<List<WarehouseOperation>>(OperationsFile);
+            if (operations != null)
+                _operationService.LoadOperations(operations);
         }
+
+
 
         static void SaveData()
         {
-            // Заглушка для сохранения 
-            Console.WriteLine("Сохранение данных...");
+            // если нет папки Data
+            Directory.CreateDirectory(DataDir);
+            
+            JsonStorage.Save(_productService.Products.ToList(), ProductsFile);
+            JsonStorage.Save(_operationService.Operations.ToList(), OperationsFile);
         }
+
 
         static void ProductsMenu()
         {
